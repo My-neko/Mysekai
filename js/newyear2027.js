@@ -238,7 +238,8 @@
       cost: { "万福の小槌": 1 }
     }
   ];
-function defaultState() {
+
+  function defaultState() {
     return {
       stamps: {},
       extras: {
@@ -256,7 +257,8 @@ function defaultState() {
       convertMallet: true
     };
   }
-function loadState() {
+
+  function loadState() {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!parsed) return defaultState();
@@ -360,6 +362,21 @@ function loadState() {
     return { cost, owned, remain, converted };
   }
 
+  function updateExchangeCardHighlights() {
+    const cards = document.querySelectorAll(".ny-exchange-item, .exchange-card, .exchange-item");
+
+    cards.forEach((card) => {
+      const checkbox = card.querySelector('input[type="checkbox"]');
+      const numberInput = card.querySelector('input[type="number"]');
+
+      const isChecked = Boolean(checkbox && checkbox.checked);
+      const count = numberInput ? Number(numberInput.value) : 0;
+      const isActive = isChecked || (!Number.isNaN(count) && count > 0);
+
+      card.classList.toggle("is-selected", isActive);
+    });
+  }
+
   function renderGrid(el, map, isGrand) {
     el.innerHTML = "";
     const keys = [
@@ -403,6 +420,7 @@ function loadState() {
       const val = Math.max(0, Number(state.exchangeCounts[item.id]) || 0);
       const costText = Object.entries(item.cost).map(([m, n]) => `${m}×${n}`).join(" / ");
       const isCheckbox = item.max === 1;
+      const isSelected = val >= 1;
 
       const ctrlHtml = isCheckbox
         ? `
@@ -417,7 +435,7 @@ function loadState() {
         `;
 
       return `
-        <div class="ny-exchange-item">
+        <div class="ny-exchange-item${isSelected ? " is-selected" : ""}">
           <div>
             <div class="ny-exchange-item-title">${item.name}</div>
             <div class="ny-exchange-item-meta">${item.limitText}</div>
@@ -454,6 +472,8 @@ function loadState() {
         });
       }
     }
+
+    updateExchangeCardHighlights();
   }
 
   function renderTotals() {
