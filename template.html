@@ -36,6 +36,7 @@
                         <a href="event.html">📈 イベントP・周回計算</a>
                         <a href="event_compare.html">⚖️ イベント編成比較</a>
                         <a href="internal.html">🧮 内部値・実効値計算</a>
+                        <a href="newyear2027.html">🎍 新春2027 獲得量計算</a>
                     </div>
                 </div>
             </div>   
@@ -59,6 +60,29 @@
             <div class="tool-card">
                 <h2>募集内容</h2>
 
+                <!-- イベント種別 -->
+                <div class="form-group">
+                    <label for="event-mode">
+                        イベント種別
+                    </label>
+                    <select id="event-mode">
+                        <option value="normal">通常周回</option>
+                        <option value="cheerful">🎉 チアフルイベント</option>
+                    </select>
+                </div>
+
+                <!-- チアフル用：チーム -->
+                <div class="form-group cheerful-only" style="display: none;">
+                    <label for="cheerful-team">
+                        チーム
+                    </label>
+                    <input
+                        type="text"
+                        id="cheerful-team"
+                        placeholder="例：〇〇チーム（空欄なら省略）"
+                    >
+                </div>
+
                 <!-- 周回名 -->
                 <div class="form-group">
                     <label for="round-name">
@@ -66,37 +90,21 @@
                     </label>
 
                     <select id="round-name">
-                        <option value="🦐周回">
-                            🦐周回
-                        </option>
-                        <option value="高速🦐周回">
-                            高速🦐周回
-                        </option>
-                        <option value="ロスエン周回">
-                            ロスエン周回
-                        </option>
-                        <option value="Sage周回">
-                            Sage周回
-                        </option>
-                        <option value="ロスエンまたはSage周回">
-                            ロスエンまたはSage周回
-                        </option>
-                        <option value="ビバハピ周回">
-                            ビバハピ周回
-                        </option>
-                        <option value="おまかせ周回">
-                            おまかせ周回
-                        </option>
-                        <option value="3DMV周回">
-                            👗3DMV周回
-                        </option>
-                    </select>
+                        <option value="🦐周回">🦐周回</option>
+                        <option value="高速🦐周回">高速🦐周回</option>
+                        <option value="ロスエン周回">ロスエン周回</option>
+                        <option value="Sage周回">Sage周回</option>
+                        <option value="ロスエンまたはSage周回">ロスエンまたはSage周回</option>
+                        <option value="ビバハピ周回">ビバハピ周回</option>
+                        <option value="おまかせ周回">おまかせ周回</option>
+                        <option value="👗3DMV周回">👗3DMV周回</option>
+                        <option value="🎉 チアフル周回">🎉 チアフル周回</option>                    </select>
                 </div>
 
                 <!-- 周回回数 --> 
                 <div class="form-group"> 
                     <label for="round-count"> 
-                        周回回数 /　時間
+                        周回回数 / 時間
                     </label> 
                     <input 
                         type="text" 
@@ -129,7 +137,6 @@
                     >
                 </div>
 
-
                 <!-- 主 -->
                 <div class="form-group">
                     <label for="host-value">
@@ -156,7 +163,6 @@
 
                 <!-- 募集文 -->
                 <div class="form-group">
-
                     <label for="template-text">
                         募集文
                     </label>
@@ -172,7 +178,6 @@ sf、難易度気にしません
                         ※募集文は自由に編集できます。
                     </p>
                 </div>
-
 
                 <!-- 作成ボタン -->
                 <button
@@ -209,7 +214,6 @@ sf、難易度気にしません
                     </button>
                 </div>
             </div>
-
 
             <!-- 戻る -->
             <div class="back-link-area">
