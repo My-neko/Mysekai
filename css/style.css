@@ -1093,3 +1093,20 @@ body {
     border-radius: 8px;
     font-size: 13px;
 }
+/* 選択・入力中の交換カード強調 */
+.ny-exchange-item.is-selected,
+.exchange-card.is-selected,
+.exchange-item.is-selected {
+  border-color: #2f80ed;
+  background: #eef6ff;
+  box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.16);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ny-exchange-item.is-selected input[type="number"],
+.exchange-card.is-selected input[type="number"],
+.exchange-item.is-selected input[type="number"] {
+  border-color: #2f80ed;
+  background: #ffffff;
+  font-weight: 700;
+}
