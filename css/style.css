@@ -761,3 +761,335 @@ body {
     color:inherit;
     cursor:pointer;
 }
+/* =====================
+   新春2027 獲得量シミュレーター
+   ===================== */
+.ny-page {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.ny-summary-card {
+    background: #ffffff;
+    border: 1px solid #dceef1;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(30, 100, 120, 0.06);
+}
+
+.ny-summary-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ny-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef8fa;
+    color: #1976d2;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ny-reset-btn {
+    padding: 7px 14px;
+    border: 1px solid #d8e2e8;
+    border-radius: 10px;
+    background: #f9fcfd;
+    color: #34495e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ny-reset-btn:hover {
+    border-color: #72cfc5;
+    color: #1976d2;
+}
+
+.ny-summary-block + .ny-summary-block {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed #d7edf0;
+}
+
+.ny-summary-title {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #173f60;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ny-tag-total {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1976d2, #159c8c);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ny-totals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+}
+
+.ny-total-item {
+    border: 1px solid #dceef1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f9fcfd;
+}
+
+.ny-total-item.is-grand {
+    border-color: #8fd3cb;
+    background: #effaf8;
+}
+
+.ny-total-item .name {
+    font-size: 12px;
+    color: #668093;
+}
+
+.ny-total-item .val {
+    font-size: 20px;
+    font-weight: 800;
+    color: #17324d;
+}
+
+.ny-section-card {
+    background: #ffffff;
+    border: 1px solid #dceef1;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 18px rgba(30, 100, 120, 0.06);
+}
+
+.ny-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ny-section-head h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #1d496b;
+}
+
+.ny-limit {
+    font-size: 12px;
+    color: #708696;
+}
+
+.ny-extras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.ny-extra-card {
+    border: 1px solid #d8e8ec;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #f9fcfd;
+}
+
+.ny-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    color: #1d496b;
+}
+
+.ny-extra-meta {
+    font-size: 12px;
+    color: #708696;
+    margin: 4px 0 6px 24px;
+}
+
+.ny-extra-reward {
+    font-size: 13px;
+    margin-left: 24px;
+    color: #17324d;
+}
+
+.ny-input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.ny-input-row input[type="number"],
+.ny-input-row select {
+    width: 100px;
+    padding: 5px 8px;
+    border: 1px solid #d8e2e8;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 13px;
+}
+
+.ny-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.ny-choice-btn {
+    text-align: left;
+    border: 2px solid #dceef1;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    color: inherit;
+}
+
+.ny-choice-btn:hover {
+    border-color: #72cfc5;
+}
+
+.ny-choice-btn.active {
+    border-color: #159c8c;
+    background: #effaf8;
+}
+
+.ny-choice-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: #173f60;
+    margin-bottom: 6px;
+}
+
+.ny-choice-note {
+    font-size: 12px;
+    color: #668093;
+    margin-bottom: 8px;
+}
+
+.ny-reward-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #17324d;
+}
+
+/* 交換所 */
+.ny-exchange-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ny-exchange-stat {
+    border: 1px solid #dceef1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f9fcfd;
+}
+
+.ny-exchange-stat.is-shortage {
+    border-color: #e57373;
+    background: #fff5f5;
+}
+
+.ny-exchange-stat .name {
+    font-size: 12px;
+    color: #668093;
+    font-weight: 700;
+}
+
+.ny-exchange-stat .detail {
+    font-size: 13px;
+    color: #17324d;
+    margin-top: 2px;
+}
+
+.ny-exchange-stat.is-shortage .remain {
+    color: #c62828;
+    font-weight: 800;
+}
+
+.ny-exchange-stat .remain {
+    color: #159c8c;
+    font-weight: 800;
+}
+
+.ny-exchange-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #1d496b;
+}
+
+.ny-exchange-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+}
+
+.ny-exchange-item {
+    border: 1px solid #d8e8ec;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ny-exchange-item-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: #173f60;
+}
+
+.ny-exchange-item-meta {
+    font-size: 12px;
+    color: #668093;
+}
+
+.ny-exchange-item-cost {
+    font-size: 12px;
+    color: #17324d;
+}
+
+.ny-exchange-item-ctrl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.ny-exchange-item-ctrl input[type="number"] {
+    width: 84px;
+    padding: 5px 8px;
+    border: 1px solid #d8e2e8;
+    border-radius: 8px;
+    font-size: 13px;
+}
